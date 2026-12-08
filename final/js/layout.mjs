@@ -1,5 +1,5 @@
 const root = document.documentElement;
-
+console.log('loading layout file')
 try {
   const savedTheme = localStorage.getItem("knectTheme");
   if (savedTheme) {
@@ -81,13 +81,24 @@ function setUpMenu() {
 }
 
 // ---------- Run everything in order ----------
+// export async function loadLayout() {
+//   await loadPartial("#header", "header.html");
+//   await loadPartial("#footer", "footer.html");
+//   markCurrentPage();
+//   setUpThemeToggle();
+//   setUpMenu();
+// }
+
 export async function loadLayout() {
+  console.log("1 start");
   await loadPartial("#header", "header.html");
-  console.log(await loadPartial("#header", "header.html"));
+  console.log("2 header loaded");
   await loadPartial("#footer", "footer.html");
+  console.log("3 footer loaded");
   markCurrentPage();
   setUpThemeToggle();
   setUpMenu();
+  console.log("4 done");
 }
 
 loadLayout();

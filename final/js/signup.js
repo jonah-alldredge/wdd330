@@ -1,4 +1,4 @@
-import { loadLayout } from "./layout.mjs";
+import './layout.mjs';
 
 const joinForm = document.querySelector("#join-form");
 const summary = document.querySelector(".summary");
@@ -64,5 +64,3 @@ if (summary) {
     summary.append(term, detail);
   });
 }
-
-loadLayout();
