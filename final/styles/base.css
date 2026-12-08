@@ -73,6 +73,7 @@ p {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
+  min-height: 4.25rem;
   padding: 0.75rem;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
@@ -92,6 +93,7 @@ p {
 }
 
 .icon-btn {
+  position: relative;
   width: 44px;
   height: 44px;
   display: grid;
@@ -123,11 +125,11 @@ p {
   display: block;
 }
 
-.menu-toggle[aria-expanded="true"] .icon-menu {
+.menu-toggle.is-open .icon-menu {
   display: none;
 }
 
-.menu-toggle[aria-expanded="true"] .icon-close {
+.menu-toggle.is-open .icon-close {
   display: block;
 }
 
@@ -254,8 +256,6 @@ main {
   color: var(--text-muted);
 }
 
-
-
 /* Notify form and info cards */
 .middle {
   display: grid;
@@ -322,6 +322,7 @@ main {
   font-size: 0.9375rem;
 }
 
+/* Activities */
 .activity-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, 18rem);
@@ -330,7 +331,91 @@ main {
   gap: 1.25rem;
 }
 
-/*   Thank You page    */
+.activity-card {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.activity-card h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.activity-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--placeholder);
+  border-radius: 6px;
+}
+
+/* Page titles and the centered column used on the inner pages */
+.page-title {
+  font-size: clamp(1.75rem, 6vw, 2.75rem);
+  line-height: 1.15;
+}
+
+.page-intro {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.page-intro p {
+  color: var(--text-muted);
+}
+
+.narrow {
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.narrow>.btn {
+  justify-self: center;
+}
+
+/* Join form */
+.name-row {
+  display: grid;
+  gap: 1rem;
+}
+
+.likes {
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.likes legend {
+  padding: 0 0.5rem;
+  color: var(--text-muted);
+}
+
+.checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 0.625rem;
+}
+
+.check {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+}
+
+/* Thank You page */
 .summary {
   margin: 0;
   display: grid;
@@ -353,15 +438,22 @@ main {
   overflow-wrap: anywhere;
 }
 
+/* Attributions page */
+.credits {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
 .credits a {
   text-decoration: none;
   color: var(--text);
 }
+
 .credits a:hover {
   text-decoration: underline;
 }
-
-
 
 /* Modal */
 .modal {
@@ -413,11 +505,10 @@ main {
   color: var(--text-muted);
 }
 
-/* LARGE VIEW */
 @media only screen and (min-width: 700px) {
 
-  /* Knect large screen styles: loaded for viewports 48em (768px) and wider */
   .site-header {
+    min-height: 4.75rem;
     padding: 1rem 3rem;
   }
 
@@ -446,10 +537,6 @@ main {
     text-decoration-color: var(--accent);
     text-decoration-thickness: 2px;
     text-underline-offset: 0.5rem;
-  }
-
-  .current {
-    text-decoration: underline;
   }
 
   .header-controls {
@@ -490,6 +577,17 @@ main {
     height: 72px;
   }
 
+  .activity-list {
+    gap: 1.5rem;
+  }
+
+  .name-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .checks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 
   .site-footer {
     flex-direction: row;

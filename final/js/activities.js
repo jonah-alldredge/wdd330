@@ -1,4 +1,5 @@
-import { getData } from "./shared.js";
+import { getData } from "./utils.mjs";
+import { loadLayout } from "./layout.mjs";
 
 const activityCard = ({ name, bio, image, imageAlt }) => `
   <article class="activity-card card">
@@ -18,4 +19,5 @@ async function showActivities() {
   }
 }
 
+loadLayout();
 showActivities();

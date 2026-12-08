@@ -1,4 +1,4 @@
-import { getData } from "./shared.js";
+import { getData } from "./layout.mjs";
 
 // ---------- Friends ----------
 const friendCard = ({ name, status, location, image, imageAlt }) => `

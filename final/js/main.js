@@ -1,4 +1,5 @@
-import { loadHeaderFooter, getData } from "./utils.mjs";
+import { getData } from "./utils.mjs";
+import { loadLayout } from "./layout.mjs";
 
 // ---------- Friends ----------
 const friendCard = ({ name, status, location, image, imageAlt }) => `
@@ -46,6 +47,6 @@ function setUpModal() {
   dialog.addEventListener("close", () => form.reset());
 }
 
-// loadHeaderFooter();
+loadLayout();
 showFriends();
 setUpModal();
