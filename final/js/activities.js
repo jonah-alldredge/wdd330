@@ -20,7 +20,7 @@ function createActivityCard(activity) {
 
   const link = document.createElement("a");
   link.className = "btn";
-  link.href = `https://www.nps.gov/subjects/activities/index.htm`;
+  link.href = `https://www.nps.gov/index.htm`;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   link.textContent = "Learn More";
