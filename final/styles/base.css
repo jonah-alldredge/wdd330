@@ -225,7 +225,7 @@ main {
 }
 
 .fade {
-  animation: fadeIn 2s;
+  animation: fadeIn 1.5s;
 }
 
 /* Hero */
