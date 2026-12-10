@@ -162,7 +162,6 @@ p {
 }
 
 .site-nav .current {
-  border-left-color: var(--accent);
   font-weight: 700;
 }
 
@@ -215,6 +214,20 @@ main {
   filter: brightness(1.1);
 }
 
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.fade {
+  animation: fadeIn 2s;
+}
+
 /* Hero */
 .hero {
   position: relative;
@@ -256,10 +269,26 @@ main {
   color: var(--text-muted);
 }
 
+@keyframes slideFromRight {
+  from{margin-left: 200%;}
+  to {margin-left: 0%;}
+}
+
+@keyframes slideFromLeft {
+  from{margin-right: 200%;}
+  to {margin-right: 0%;}
+}
+
+
+
 /* Notify form and info cards */
 .middle {
   display: grid;
   gap: 1.25rem;
+}
+
+.notify {
+  animation: slideFromLeft 1s;
 }
 
 .form {
@@ -286,6 +315,7 @@ main {
 .info-list {
   display: grid;
   gap: 1rem;
+  animation: slideFromRight 1s;
 }
 
 /* Friends */
@@ -455,6 +485,39 @@ main {
   text-decoration: underline;
 }
 
+/*  PLAN PAGE  */
+
+.plan-section {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.holiday-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 18rem);
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.holiday-list>p.card {
+  grid-column: 1 / -1;
+}
+
+.card .holiday-away {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+
+:root {
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
 /* Modal */
 .modal {
   width: calc(100% - 3rem);
@@ -505,6 +568,7 @@ main {
   color: var(--text-muted);
 }
 
+
 @media only screen and (min-width: 700px) {
 
   .site-header {
@@ -524,12 +588,22 @@ main {
   }
 
   .site-nav a {
-    padding: 0;
-    border-left: 0;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+    color: var(--text);
+    transition: transform 0.2s ease, color 0.2s ease;
   }
 
   .site-nav a+a {
     border-top: 0;
+  }
+
+  .site-nav a:hover,
+  .site-nav a:focus-visible {
+    transform: scale(1.15);
+    color: var(--accent);
   }
 
   .site-nav .current {
@@ -560,6 +634,8 @@ main {
     grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
     gap: 2rem;
   }
+
+
 
   .friends-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));

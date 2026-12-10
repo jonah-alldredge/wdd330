@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan Ahead | Knect</title>
+  <meta name="description"
+    content="See the next upcoming holidays and check what is happening on any date, so you can plan hangouts with friends.">
+  <meta name="author" content="Jonah Alldredge">
+  <meta property="og:title" content="Plan Ahead | Knect">
+  <meta property="og:description"
+    content="See the next upcoming holidays and check what is happening on any date, so you can plan hangouts with friends.">
+  <meta property="og:image" content="https://jonah-alldredge.github.io/wdd330/final/images/favicon.ico">
+  <meta property="og:url" content="https://jonah-alldredge.github.io/wdd330/final/plan.html">
+  <link rel="icon" href="images/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&display=swap">
+  <link rel="stylesheet" href="styles/base.css">
+  <script type="module" src="js/plan.js"></script>
+</head>
+
+<body>
+  <header id="header" class="site-header"></header>
+
+  <main class="fade">
+    <div class="page-intro">
+      <h1 class="page-title">Plan ahead</h1>
+      <p>Find a good day to hang out with friends.</p>
+    </div>
+
+    <section class="plan-section">
+      <h2>Upcoming holidays</h2>
+      <div id="upcoming-list" class="holiday-list"></div>
+    </section>
+
+    <section class="plan-section">
+      <h2>Check a date</h2>
+      <div class="card">
+        <form id="date-form" class="form">
+          <label class="field"><span>Pick a date</span><input type="date" id="date-input" name="date" required></label>
+          <button class="btn" type="submit">Show events</button>
+        </form>
+      </div>
+      <div id="date-results" class="holiday-list"></div>
+    </section>
+  </main>
+
+  <footer id="footer" class="site-footer"></footer>
+</body>
+
+</html>
